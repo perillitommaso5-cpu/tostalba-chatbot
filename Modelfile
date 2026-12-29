@@ -1,0 +1,7 @@
+# Ricetta per Ollama: crea il modello "tostalba-locale".
+# Con 8 GB di memoria usa gemma4:e2b, che è più piccolo e sbaglia di più.
+FROM gemma4:12b
+
+# Quanti token il modello può tenere a mente. Il valore normale di Ollama può essere
+# 4.096: troppo poco, le nostre istruzioni ne occupano già quasi altrettanti.
+PARAMETER num_ctx 16384

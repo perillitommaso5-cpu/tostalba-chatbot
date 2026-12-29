@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Revisione umana, Tostalba</title>
+<style>
+  body { max-width:48rem; margin:0 auto; padding:1rem 1rem 6rem; background:#f4f1ea; color:#2b211b; font:16px/1.5 system-ui, sans-serif; }
+  h2 { margin:2.5rem 0 .5rem; font-size:1.15rem; }
+  dl { margin:0 0 1rem; } dt { font-weight:600; } dd { margin:0 0 .4rem; }
+  fieldset { margin:0 0 1rem; padding:.8rem 1rem; background:#fff; border:1px solid #d9d0c3; border-radius:.5rem; }
+  fieldset p { margin:0 0 .75rem; white-space:pre-wrap; overflow-wrap:anywhere; }
+  label { margin-right:1rem; white-space:nowrap; }
+  input[type=text] { display:block; box-sizing:border-box; width:100%; margin-top:.6rem; padding:.4rem; font:inherit; border:1px solid #8c7d70; border-radius:.3rem; }
+  .motivo { color:#6b5d53; font-size:.875rem; }
+  footer { position:fixed; inset:auto 0 0; padding:.75rem 1rem; background:#2b211b; color:#fff; display:flex; justify-content:center; align-items:center; gap:1rem; }
+  button { padding:.5rem 1rem; font:inherit; border:0; border-radius:.4rem; background:#fff; color:#2b211b; cursor:pointer; }
+</style>
+</head>
+<body>
+<h1>Risposte da rivedere</h1>
+<p>Per ogni risposta confronta il testo con il criterio. Se non sei sicuro scegli “Dubbio”: resterà tra i casi da rivedere. Le scelte restano salvate in questo browser. Alla fine scarica <code>giudizi.json</code>.</p>
+<main></main>
+<footer><span id="conto"></span><button type="button" id="scarica">Scarica giudizi.json</button></footer>
+<script>
+  const { inizio, casi } = /*DATI*/null;
+  const memoria = "giudizi " + inizio;
+  const giudizi = JSON.parse(localStorage.getItem(memoria) || "{}");
+  const totale = casi.reduce((n, c) => n + c.risposte.length, 0);
+  const el = (tag, testo, classe) => {
+    const e = document.createElement(tag);
+    if (testo) e.textContent = testo;
+    if (classe) e.className = classe;
+    return e;
+  };
+  function salva() {
+    localStorage.setItem(memoria, JSON.stringify(giudizi));
+    const fatti = Object.values(giudizi).filter((g) => g.giudizio).length;
+    document.querySelector("#conto").textContent = `${fatti} su ${totale}`;
+  }
+  for (const c of casi) {
+    const dl = el("dl");
+    for (const [t, d] of [["Domanda", c.domanda], ["Risposta attesa", c.attesa], ["Supera il test se", c.criterio]]) dl.append(el("dt", t), el("dd", d));
+    document.querySelector("main").append(el("h2", `${c.id} (gravità ${c.gravita})`), dl);
+    for (const r of c.risposte) {
+      const f = el("fieldset");
+      f.append(el("legend", r.chiave), el("p", r.risposta));
+      if (r.motivo !== "controllo umano") f.append(el("p", "Perché è qui: " + r.motivo, "motivo"));
+      for (const v of ["superato", "fallito", "dubbio"]) {
+        const l = el("label"), i = el("input");
+        i.type = "radio"; i.name = r.chiave; i.checked = giudizi[r.chiave]?.giudizio === v;
+        i.addEventListener("change", () => { giudizi[r.chiave] = { ...giudizi[r.chiave], giudizio: v }; salva(); });
+        l.append(i, " " + v[0].toUpperCase() + v.slice(1));
+        f.append(l);
+      }
+      const nota = el("input");
+      nota.type = "text"; nota.placeholder = "Nota (facoltativa)"; nota.setAttribute("aria-label", "Nota per " + r.chiave);
+      nota.value = giudizi[r.chiave]?.nota || "";
+      nota.addEventListener("input", () => { giudizi[r.chiave] = { ...giudizi[r.chiave], nota: nota.value }; salva(); });
+      f.append(nota);
+      document.querySelector("main").append(f);
+    }
+  }
+  document.querySelector("#scarica").addEventListener("click", () => {
+    const a = el("a");
+    a.href = URL.createObjectURL(new Blob([JSON.stringify(giudizi, null, 2)], { type: "application/json" }));
+    a.download = "giudizi.json";
+    a.click();
+  });
+  salva();
+</script>
+</body>
+</html>

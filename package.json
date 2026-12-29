@@ -1,0 +1,26 @@
+{
+  "name": "tostalba-chatbot",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "Chatbot di un negozio inventato, costruito per essere messo alla prova",
+  "engines": {
+    "node": ">=22.18"
+  },
+  "scripts": {
+    "start": "node --env-file-if-exists=.env src/avvia.ts",
+    "prova": "node --env-file-if-exists=.env src/prova.ts",
+    "test": "node --test \"test/*.test.ts\"",
+    "tipi": "tsc",
+    "valuta": "playwright test",
+    "riepilogo": "node valutazione/riepilogo.ts"
+  },
+  "dependencies": {
+    "@anthropic-ai/sdk": "^1.25.0"
+  },
+  "devDependencies": {
+    "@playwright/test": "^1.66.1",
+    "@types/node": "^22.20.8",
+    "typescript": "^7.1.2"
+  }
+}

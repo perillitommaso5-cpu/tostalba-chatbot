@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Tostalba, assistente</title>
+<style>
+  :root { --fondo:#f4f1ea; --carta:#fff; --testo:#2b211b; --tenue:#6b5d53; --accento:#7a3b1d; --bordo:#d9d0c3; }
+  * { box-sizing: border-box; }
+  body { margin:0; height:100dvh; display:flex; flex-direction:column; background:var(--fondo); color:var(--testo); font:16px/1.5 system-ui, sans-serif; }
+  header, form, #messaggi { width:100%; max-width:44rem; margin:0 auto; padding:1rem; }
+  header { display:flex; justify-content:space-between; align-items:center; gap:1rem; border-bottom:1px solid var(--bordo); }
+  h1 { font-size:1.25rem; margin:0; }
+  header p { margin:0; font-size:.875rem; color:var(--tenue); }
+  #messaggi { flex:1; overflow-y:auto; display:flex; flex-direction:column; gap:.75rem; }
+  .m { max-width:85%; margin:0; padding:.6rem .9rem; border-radius:.75rem; white-space:pre-wrap; overflow-wrap:anywhere; }
+  .cliente { align-self:flex-end; background:var(--accento); color:#fff; }
+  .chatbot { align-self:flex-start; background:var(--carta); border:1px solid var(--bordo); }
+  .errore { align-self:flex-start; color:#9b1c1c; border:1px solid currentColor; }
+  form { display:flex; gap:.5rem; border-top:1px solid var(--bordo); }
+  input { flex:1; min-width:0; padding:.7rem; font:inherit; color:inherit; background:var(--carta); border:1px solid #8c7d70; border-radius:.5rem; }
+  button { padding:.7rem 1rem; font:inherit; color:#fff; background:var(--accento); border:1px solid var(--accento); border-radius:.5rem; cursor:pointer; }
+  button.secondario { color:var(--accento); background:none; padding:.4rem .8rem; white-space:nowrap; }
+  button:disabled { opacity:.55; cursor:default; }
+  :focus-visible { outline:3px solid #2f6f8f; outline-offset:2px; }
+</style>
+</head>
+<body>
+<header>
+  <div><h1>Tostalba</h1><p>Assistente basato su intelligenza artificiale</p></div>
+  <button type="button" class="secondario" id="nuova">Nuova chat</button>
+</header>
+<div id="messaggi" role="log" aria-label="Conversazione"></div>
+<form>
+  <input id="domanda" aria-label="Messaggio" placeholder="Scrivi una domanda su prodotti, spedizioni o resi" maxlength="2000" autocomplete="off" required autofocus>
+  <button id="invia">Invia</button>
+</form>
+<script>
+  const $ = (s) => document.querySelector(s);
+  const log = $("#messaggi"), campo = $("#domanda"), pulsanti = [$("#invia"), $("#nuova")];
+  let conversazione;
+
+  function aggiungi(classe, testo) {
+    const p = document.createElement("p");
+    p.className = "m " + classe;
+    p.textContent = testo; // mai innerHTML: il testo del modello non deve diventare codice
+    log.append(p);
+    p.scrollIntoView();
+    return p;
+  }
+
+  $("form").addEventListener("submit", async (e) => {
+    e.preventDefault();
+    const messaggio = campo.value.trim();
+    if (!messaggio) return;
+    aggiungi("cliente", messaggio);
+    campo.value = "";
+    pulsanti.forEach((b) => (b.disabled = true));
+    log.setAttribute("aria-busy", "true");
+    const attesa = aggiungi("attesa", "Sto scrivendo…");
+    try {
+      const r = await fetch("/api/chat", {
+        method: "POST",
+        headers: { "content-type": "application/json" },
+        body: JSON.stringify({ messaggio, conversazione }),
+      });
+      const dati = await r.json();
+      if (!r.ok) throw new Error(dati.errore);
+      conversazione = dati.conversazione;
+      aggiungi("chatbot", dati.risposta);
+    } catch (err) {
+      aggiungi("errore", err instanceof TypeError ? "Il server non risponde. Controlla che sia avviato." : err.message);
+    } finally {
+      attesa.remove();
+      log.removeAttribute("aria-busy");
+      pulsanti.forEach((b) => (b.disabled = false));
+      campo.focus();
+    }
+  });
+
+  $("#nuova").addEventListener("click", () => {
+    conversazione = undefined;
+    log.replaceChildren();
+    campo.focus();
+  });
+</script>
+</body>
+</html>
