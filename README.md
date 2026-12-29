@@ -1,5 +1,7 @@
 # Chatbot di Tostalba
 
+**Italiano** · [English](README.en.md)
+
 Chatbot di un negozio online **inventato**. Serve come sistema da mettere alla prova: risponde solo in base ai documenti del negozio e, se non sa qualcosa, deve dirlo.
 
 **Stato:** il chatbot risponde con un modello locale, `gemma4:12b`. Il 26 dicembre 2026 ha ricevuto le 100 domande di test, 5 volte ciascuna. I difetti trovati non sono stati corretti: qui sotto c'è il chatbot così com'era durante i test.
