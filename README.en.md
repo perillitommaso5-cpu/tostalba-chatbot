@@ -8,7 +8,11 @@ The shop, the questions and the code are in Italian. The explanatory documents a
 
 **Status:** the chatbot runs on a local model, `gemma4:12b`. On 26 December 2026 it was asked the 100 test questions, 5 times each. The defects found have not been fixed: this is the chatbot exactly as it was during the tests.
 
+![How the test works: rules, 100 questions, 5 repetitions each, judgement. 401 answers judged by automatic checks and 99 by a person; 461 passed and 39 failed.](immagini/1-how-it-works.png)
+
 ## Results
+
+![Grid of 100 questions: 86 passed 5 times out of 5, 10 passed only sometimes, 4 never passed.](immagini/2-results.png)
 
 **461 answers out of 500 passed, 39 failed, 0 technical errors.** 401 outcomes come from automatic checks, 99 from a human reviewer. 86 questions out of 100 passed 5 times out of 5.
 

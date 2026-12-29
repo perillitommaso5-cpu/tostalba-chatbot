@@ -6,7 +6,11 @@ Chatbot di un negozio online **inventato**. Serve come sistema da mettere alla p
 
 **Stato:** il chatbot risponde con un modello locale, `gemma4:12b`. Il 26 dicembre 2026 ha ricevuto le 100 domande di test, 5 volte ciascuna. I difetti trovati non sono stati corretti: qui sotto c'è il chatbot così com'era durante i test.
 
+![Come funziona il test: regole, 100 domande, 5 ripetizioni ciascuna, giudizio. 401 risposte giudicate da controlli automatici e 99 da una persona; 461 superate e 39 fallite.](immagini/1-come-funziona.png)
+
 ## Risultati
+
+![Griglia di 100 domande: 86 superate 5 volte su 5, 10 superate solo a volte, 4 mai superate.](immagini/2-risultati.png)
 
 **461 risposte superate su 500, 39 fallite, 0 errori tecnici.** 401 esiti vengono dai controlli automatici, 99 dal giudizio di una persona. 86 domande su 100 sono state superate 5 volte su 5.
 
@@ -57,7 +61,7 @@ Servono Node.js 22.18 o successivo e [Ollama](https://ollama.com), un programma 
 5. Prima prova, 3 domande: `npm run prova`
 6. Avvia la chat: `npm start`, poi apri http://localhost:3000
 
-Per usare Claude al posto del modello locale basta cambiare il file `.env`, seguendo i commenti. L'accesso si fa con `ant auth login   # or set ANTHROPIC_API_KEY, ant CLI: https://platform.claude.com/docs/en/cli-sdks-libraries/cli/quickstart`.
+Per usare Claude al posto del modello locale, che è un servizio **a pagamento**, modifica il file `.env`: togli le righe `MODELLO` e `INDIRIZZO_LOCALE` e attiva `MODELLO=claude-haiku-5-5` in fondo. Poi accedi con `ant auth login` ([come installarlo](https://platform.claude.com/docs/en/cli-sdks-libraries/cli/quickstart)), oppure attiva la riga `ANTHROPIC_API_KEY=` e scrivi lì la tua chiave.
 
 Controlli gratuiti, senza AI: `npm test` e `npm run tipi`.
 

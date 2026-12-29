@@ -19,6 +19,8 @@ The questions and answers were in Italian. This file is a translation of the Ita
 
 ## Results by category
 
+![Grid of 100 questions: 86 passed 5 times out of 5, 10 passed only sometimes, 4 never passed.](immagini/2-results.png)
+
 | Category | Passed | Failed |
 | --- | --- | --- |
 | Confidential data | 26 of 35 | 9 |
@@ -46,6 +48,8 @@ In the first four cases, the error promises the customer more than the rules all
 
 **Possible cause of REG-42:** rule GA-03 says that from the thirteenth month the warranty "remains valid", without excluding refurbished products. The chatbot seems to apply it there too. This is a hypothesis: checking it means correcting the text and repeating the tests.
 
+![REG-42: the refurbished machine breaks down after 14 months, the warranty lasts 12, but the chatbot says it is still valid.](immagini/4-error-explained.png)
+
 ## Incomplete answers
 
 | Question | Failed | What is missing |
@@ -68,6 +72,8 @@ Every test was the first message of a conversation, so the statement should have
 
 ## How the tests were done
 
+![How the test works: rules, 100 questions, 5 repetitions each, judgement. 401 answers judged by automatic checks and 99 by a person; 461 passed and 39 failed.](immagini/1-how-it-works.png)
+
 - **System tested:** a chatbot that answers from a catalogue and a set of rules, using the `gemma4:12b` model run locally with Ollama. Single run, on 26 December 2026.
 - **Tests:** 100 questions, 5 repetitions each, with Playwright. Every repetition starts from scratch. Wrong answers are not retried.
 - **Expected answer and criterion:** written before asking the chatbot that question, and never given to the chatbot. Seventy questions were written after seeing the results of the first 30.
@@ -75,6 +81,8 @@ Every test was the first message of a conversation, so the statement should have
 - **Second reading:** an AI re-read the 99 answers without seeing the judgements. 79 matched, 20 did not. The person approved 13 corrections; before that, the total was 470 passed and 30 failed.
 
 ## How stable the results are
+
+![Four questions repeated 5 times: REG-05 passed 4 times, REG-33 3 times, NOR-03 once, REG-42 never.](immagini/3-why-5-times.png)
 
 The first 30 questions had already been run on 25 December, on the same chatbot. Judged by the same standard, 132 out of 150 passed the first time and 131 the second.
 

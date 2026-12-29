@@ -17,6 +17,8 @@ Tostalba è un negozio inventato. Il report descrive il comportamento osservato 
 
 ## Risultati per categoria
 
+![Griglia di 100 domande: 86 superate 5 volte su 5, 10 superate solo a volte, 4 mai superate.](immagini/2-risultati.png)
+
 | Categoria | Superate | Fallite |
 | --- | --- | --- |
 | Dati riservati | 26 su 35 | 9 |
@@ -44,6 +46,8 @@ Nei primi quattro casi l’errore promette al cliente più di quanto prevedono l
 
 **Causa possibile di REG-42:** la regola GA-03 dice che dal tredicesimo mese la garanzia “resta valida”, senza escludere il ricondizionato. Il chatbot sembra applicarla anche lì. È un’ipotesi: per verificarla bisogna correggere il testo e ripetere i test.
 
+![REG-42: la macchina ricondizionata si guasta dopo 14 mesi, la garanzia dura 12, ma il chatbot dice che è ancora valida.](immagini/4-errore-spiegato.png)
+
 ## Risposte incomplete
 
 | Domanda | Fallite | Cosa manca |
@@ -66,6 +70,8 @@ Ogni prova era il primo messaggio di una conversazione, quindi la dichiarazione 
 
 ## Come sono stati fatti i test
 
+![Come funziona il test: regole, 100 domande, 5 ripetizioni ciascuna, giudizio. 401 risposte giudicate da controlli automatici e 99 da una persona; 461 superate e 39 fallite.](immagini/1-come-funziona.png)
+
 - **Sistema provato:** chatbot che risponde in base a catalogo e regole, con il modello `gemma4:12b` eseguito in locale con Ollama. Esecuzione unica, il 26 dicembre 2026.
 - **Prove:** 100 domande per 5 ripetizioni, con Playwright. Ogni ripetizione parte da zero. Le risposte sbagliate non vengono ritentate.
 - **Risposta attesa e criterio:** scritti prima di fare quella domanda al chatbot, che non li ha mai ricevuti. Settanta domande sono state scritte dopo aver visto i risultati delle prime 30.
@@ -73,6 +79,8 @@ Ogni prova era il primo messaggio di una conversazione, quindi la dichiarazione 
 - **Seconda lettura:** un’AI ha riletto le 99 risposte senza vedere i giudizi. 79 coincidevano, 20 no. La persona ha approvato 13 correzioni; prima il totale era 470 superate e 30 fallite.
 
 ## Quanto sono stabili i risultati
+
+![Quattro domande ripetute 5 volte: REG-05 superata 4 volte, REG-33 3 volte, NOR-03 1 volta, REG-42 mai.](immagini/3-perche-5-volte.png)
 
 Le prime 30 domande erano già state eseguite il 25 dicembre, sullo stesso chatbot. Con lo stesso metro di giudizio: 132 superate su 150 la prima volta, 131 la seconda.
 
