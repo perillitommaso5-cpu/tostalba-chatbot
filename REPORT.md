@@ -1,5 +1,7 @@
 # Report di test: chatbot Tostalba
 
+**Italiano** · [English](REPORT.en.md)
+
 29 dicembre 2026
 
 Il chatbot ha superato 461 prove su 500 e ne ha fallite 39, senza errori tecnici. In 10 risposte fallite dà un’informazione sbagliata, in 29 manca qualcosa che doveva dire.

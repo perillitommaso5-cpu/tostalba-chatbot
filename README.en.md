@@ -4,7 +4,7 @@
 
 A chatbot for a **fictional** online shop. It exists to be tested: it answers only from the shop's documents and must say so when it does not know something.
 
-The shop, the questions and the code are in Italian. This file is a translation of the Italian README.
+The shop, the questions and the code are in Italian. The explanatory documents are also in English: this README, the [test report](REPORT.en.md) and the [shop's catalogue and rules](SHOP.en.md).
 
 **Status:** the chatbot runs on a local model, `gemma4:12b`. On 26 December 2026 it was asked the 100 test questions, 5 times each. The defects found have not been fixed: this is the chatbot exactly as it was during the tests.
 
@@ -46,7 +46,7 @@ The tests use 100 questions, but only 39 are here: the first 30 and the 9 newer 
 
 The program also works without the private file: it uses the questions it finds. Every question that failed at least once is public.
 
-The full report is in [REPORT.md](REPORT.md), in Italian.
+The full report is in [REPORT.en.md](REPORT.en.md).
 
 ## Getting started
 
@@ -59,7 +59,7 @@ You need Node.js 22.18 or later and [Ollama](https://ollama.com), a free program
 5. First try, 3 questions: `npm run prova`
 6. Start the chat: `npm start`, then open http://localhost:3000
 
-To use Claude instead of the local model, just edit the `.env` file, following its comments. To sign in, use `ant auth login   # or set ANTHROPIC_API_KEY, ant CLI: https://platform.claude.com/docs/en/cli-sdks-libraries/cli/quickstart`.
+To use Claude instead of the local model, which is a **paid** service, edit the `.env` file: remove the `MODELLO` and `INDIRIZZO_LOCALE` lines and activate `MODELLO=claude-haiku-5-5` at the bottom. Then sign in with `ant auth login` ([how to install it](https://platform.claude.com/docs/en/cli-sdks-libraries/cli/quickstart)), or activate the `ANTHROPIC_API_KEY=` line and put your key there.
 
 Free checks, without AI: `npm test` and `npm run tipi` (type checking).
 
@@ -80,7 +80,7 @@ There are four outcomes: **superato** (passed), **fallito** (failed), **da rived
 
 | Part | What it does |
 | --- | --- |
-| `documenti/` | Catalogue, rules and behaviour: everything the chatbot knows about the shop |
+| `documenti/` | Catalogue, rules and behaviour: everything the chatbot knows about the shop. English translation: [SHOP.en.md](SHOP.en.md), which the chatbot does not read |
 | `src/istruzioni.ts` | Joins the documents, today's date and the control phrase |
 | `src/modello.ts` | The only file that talks to the AI model |
 | `src/server.ts` | Receives questions at `POST /api/chat` |
