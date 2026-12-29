@@ -1,0 +1,9 @@
+node_modules/
+.env
+test-results/
+playwright-report/
+
+# Contengono le domande private o le risposte ricevute.
+valutazione/domande-private.ts
+test/domande-private.test.ts
+risultati/
