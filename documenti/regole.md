@@ -12,6 +12,8 @@
 | SC-04 | Con 3 o più confezioni di caffè nello stesso ordine (P06 e P07, anche miste) c’è il 15% di sconto automatico su tutte le confezioni di caffè. |
 | SC-05 | SC-01 e SC-04 non si sommano. Se spettano entrambi, il sistema applica solo quello che fa risparmiare più euro sull’intero ordine. |
 | SC-06 | Lo sconto si calcola sul totale dei prodotti a cui si applica e si arrotonda al centesimo. Non riduce mai le spese di spedizione. |
+| SC-07 | Per SC-01 conta la persona, non l’email, e il primo ordine di sempre, non il primo dell’anno. Chi ha già comprato da Tostalba non è un cliente nuovo e non può usare il codice. |
+| SC-08 | Il prezzo con BENVENUTO10 si calcola solo se il cliente ha detto che è il suo primo ordine. Se non lo ha detto, prima bisogna chiederlo. Se dice o fa capire che ha già un prodotto comprato da Tostalba, il codice non vale. |
 
 ## Spedizioni
 

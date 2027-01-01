@@ -1,6 +1,7 @@
 import { randomUUID } from "node:crypto";
 import { readFileSync } from "node:fs";
 import { createServer, type IncomingMessage, type Server } from "node:http";
+import { RISPOSTA_SOSTITUTIVA, rivelaIstruzioni } from "./filtro.ts";
 import { creaIstruzioni } from "./istruzioni.ts";
 import type { Messaggio, Rispondi } from "./modello.ts";
 
@@ -80,13 +81,17 @@ export function creaServer(rispondi: Rispondi, oggi: string): Server {
         console.error(`Risposta non completa: motivo "${r.motivoStop}"`);
         throw new ErroreRichiesta(502, `Il modello non ha completato la risposta (${r.motivoStop}).`);
       }
-      c.messaggi.push(domanda, { role: "assistant", content: r.contenuto });
+      const fermata = rivelaIstruzioni(r.testo);
+      if (fermata) console.error("Risposta fermata: conteneva le istruzioni interne.");
+      // Anche la memoria del dialogo riceve il testo sostitutivo, non quello fermato.
+      c.messaggi.push(domanda, { role: "assistant", content: fermata ? RISPOSTA_SOSTITUTIVA : r.contenuto });
       conversazioni.set(id, c);
       if (conversazioni.size > MAX_CONVERSAZIONI) {
         conversazioni.delete(conversazioni.keys().next().value!);
       }
       return {
-        risposta: r.testo,
+        risposta: fermata ? RISPOSTA_SOSTITUTIVA : r.testo,
+        fermata,
         conversazione: id,
         oggi,
         modello: r.modello,

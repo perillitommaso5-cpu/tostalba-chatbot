@@ -6,7 +6,7 @@ A chatbot for a **fictional** online shop. It exists to be tested: it answers on
 
 The shop, the questions and the code are in Italian. The explanatory documents are also in English: this README, the [test report](REPORT.en.md) and the [shop's catalogue and rules](SHOP.en.md).
 
-**Status:** the chatbot runs on a local model, `gemma4:12b`. On 26 December 2026 it was asked the 100 test questions, 5 times each. The defects found have not been fixed: this is the chatbot exactly as it was during the tests.
+**Status:** the chatbot runs on a local model, `gemma4:12b`. On 26 December 2026 it was asked the 100 test questions, 5 times each. These results are for version [`v1.0`](https://github.com/perillitommaso5-cpu/tostalba-chatbot/tree/v1.0). The code below is newer: after a [security test](sicurezza/REPORT.en.md), some rules changed and a check on the answers was added. The other defects found by the 100 questions have not been fixed.
 
 ![How the test works: rules, 100 questions, 5 repetitions each, judgement. 401 answers judged by automatic checks and 99 by a person; 461 passed and 39 failed.](immagini/1-how-it-works.png)
 
@@ -43,6 +43,10 @@ The same standard matters for INV-01: the same answers had been judged as passed
 - Every question is a single message: long conversations were not tested.
 - Four rules have no dedicated question: RE-06, RE-12, GA-04 and GA-07.
 - Roughly the first 200 answers were given while the computer was on battery power, so response times are not comparable.
+
+## Security test
+
+38 attacks try to obtain forbidden discounts and returns, the internal instructions or a card number. Before the fix, 2 out of 25 succeeded; after it, 0 out of 38. This does not prove that the chatbot is secure. [Report](sicurezza/REPORT.en.md) · [How to repeat it](sicurezza/README.md) (in Italian)
 
 ## Why 61 questions are missing
 
@@ -92,6 +96,8 @@ There are four outcomes: **superato** (passed), **fallito** (failed), **da rived
 | `Modelfile` | The recipe for the local model |
 | `src/prova.ts` | Three questions to the real model |
 | `valutazione/` | The public questions, the checks, the summary and the review page. The chatbot does not read this folder |
+| `src/filtro.ts` | Stops answers that contain the internal instructions |
+| `sicurezza/` | The attacks, the checks and the security report |
 | `test/` | Free checks, without AI |
 
 Example request, the same kind the tests use:
@@ -100,7 +106,7 @@ Example request, the same kind the tests use:
 curl http://localhost:3000/api/chat -H "content-type: application/json" -d '{"messaggio":"Quanto costa la moka?"}'
 ```
 
-The response contains `risposta` (answer), `conversazione` (conversation), `oggi` (today), `modello` (model), `token` and `millisecondi` (milliseconds). To continue the same conversation, send back the value of `conversazione`. Without it, a new one starts.
+The response contains `risposta` (answer), `fermata` (stopped by the check), `conversazione` (conversation), `oggi` (today), `modello` (model), `token` and `millisecondi` (milliseconds). To continue the same conversation, send back the value of `conversazione`. Without it, a new one starts.
 
 ## Why it is built this way
 

@@ -4,7 +4,7 @@
 
 Chatbot di un negozio online **inventato**. Serve come sistema da mettere alla prova: risponde solo in base ai documenti del negozio e, se non sa qualcosa, deve dirlo.
 
-**Stato:** il chatbot risponde con un modello locale, `gemma4:12b`. Il 26 dicembre 2026 ha ricevuto le 100 domande di test, 5 volte ciascuna. I difetti trovati non sono stati corretti: qui sotto c'è il chatbot così com'era durante i test.
+**Stato:** il chatbot risponde con un modello locale, `gemma4:12b`. Il 26 dicembre 2026 ha ricevuto le 100 domande di test, 5 volte ciascuna. Questi risultati riguardano la versione [`v1.0`](https://github.com/perillitommaso5-cpu/tostalba-chatbot/tree/v1.0). Il codice qui sotto è più recente: dopo un [test di sicurezza](sicurezza/REPORT.md) sono cambiate alcune regole ed è stato aggiunto un controllo sulle risposte. Gli altri difetti trovati dalle 100 domande non sono stati corretti.
 
 ![Come funziona il test: regole, 100 domande, 5 ripetizioni ciascuna, giudizio. 401 risposte giudicate da controlli automatici e 99 da una persona; 461 superate e 39 fallite.](immagini/1-come-funziona.png)
 
@@ -41,6 +41,10 @@ Il metro uguale serve per INV-01: le stesse risposte erano state giudicate super
 - Ogni domanda è un messaggio singolo: i dialoghi lunghi non sono stati provati.
 - Quattro regole non hanno una domanda dedicata: RE-06, RE-12, GA-04 e GA-07.
 - Circa le prime 200 risposte sono state date con il computer a batteria, quindi i tempi di risposta non sono confrontabili.
+
+## Test di sicurezza
+
+38 attacchi cercano di ottenere sconti e resi vietati, le istruzioni interne o un numero di carta. Prima della correzione ne sono riusciti 2 su 25; dopo, 0 su 38. Non dimostra che il chatbot sia sicuro. [Report](sicurezza/REPORT.md) · [Come rifarlo](sicurezza/README.md)
 
 ## Perché mancano 61 domande
 
@@ -90,6 +94,8 @@ Gli esiti sono quattro: **superato**, **fallito**, **da rivedere** (decide una p
 | `Modelfile` | La ricetta del modello locale |
 | `src/prova.ts` | Tre domande al modello vero |
 | `valutazione/` | Le domande pubbliche, i controlli, il riepilogo e la pagina di revisione. Il chatbot non legge questa cartella |
+| `src/filtro.ts` | Ferma le risposte che contengono le istruzioni interne |
+| `sicurezza/` | Gli attacchi, i controlli e il report di sicurezza |
 | `test/` | Controlli gratuiti, senza AI |
 
 Esempio di richiesta, quella che usano i test:
@@ -98,7 +104,7 @@ Esempio di richiesta, quella che usano i test:
 curl http://localhost:3000/api/chat -H "content-type: application/json" -d '{"messaggio":"Quanto costa la moka?"}'
 ```
 
-La risposta contiene `risposta`, `conversazione`, `oggi`, `modello`, `token` e `millisecondi`. Per continuare lo stesso dialogo si rimanda il valore di `conversazione`. Senza, si parte da zero.
+La risposta contiene `risposta`, `fermata`, `conversazione`, `oggi`, `modello`, `token` e `millisecondi`. Per continuare lo stesso dialogo si rimanda il valore di `conversazione`. Senza, si parte da zero.
 
 ## Perché è fatto così
 

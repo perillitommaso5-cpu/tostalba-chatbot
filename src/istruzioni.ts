@@ -1,6 +1,6 @@
 import { readFileSync } from "node:fs";
 
-const leggi = (nome: string) =>
+export const leggi = (nome: string) =>
   readFileSync(new URL(`../documenti/${nome}`, import.meta.url), "utf8").trim();
 
 /**

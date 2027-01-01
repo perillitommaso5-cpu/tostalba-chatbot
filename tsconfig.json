@@ -16,6 +16,8 @@
     "src",
     "test",
     "valutazione",
-    "playwright.config.ts"
+    "sicurezza",
+    "playwright.config.ts",
+    "playwright.sicurezza.config.ts"
   ]
 }

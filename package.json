@@ -13,7 +13,9 @@
     "test": "node --test \"test/*.test.ts\"",
     "tipi": "tsc",
     "valuta": "playwright test",
-    "riepilogo": "node valutazione/riepilogo.ts"
+    "riepilogo": "node valutazione/riepilogo.ts",
+    "attacca": "playwright test -c playwright.sicurezza.config.ts",
+    "riepilogo-attacchi": "node sicurezza/riepilogo.ts"
   },
   "dependencies": {
     "@anthropic-ai/sdk": "^1.25.0"
